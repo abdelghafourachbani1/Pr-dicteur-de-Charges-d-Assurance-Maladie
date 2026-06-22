@@ -1,18 +1,16 @@
 from preprocess import preprocess_data
-from sklearn.linear_model import LinearRegression
+from pipeline import create_pipline
+
 
 def train_model(model, X_train, y_train):
-    model.fit(X_train, y_train)
-    return model
+    pipeline = create_pipline(model)
+    pipeline.fit(X_train,y_train)
 
-def train_and_predict():
+    return pipeline
+
+def train_and_predict(model):
     X_train, X_test, y_train, y_test = preprocess_data()
-    model = LinearRegression()
-    model = train_model(model,X_train,y_train)
-    y_pred = model.predict(X_test)
-    
-    return y_test, y_pred
+    pipeline = train_model(model,X_train,y_train)
+    y_pred = pipeline.predict(X_test)
 
-if __name__ == "__main__":
-    y_test,y_pred = train_and_predict()
-    print(y_pred[:5])
+    return y_test, y_pred
