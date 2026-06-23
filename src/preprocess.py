@@ -3,7 +3,6 @@ from sklearn.model_selection import train_test_split
 
 
 def preprocess_data():
-
     # Load data
     df = pd.read_csv('data/assurance_maladie.csv')
 
